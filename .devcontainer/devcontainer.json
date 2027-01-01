@@ -1,1 +1,1 @@
-{"image": "mcr.microsoft.com/devcontainers/python:3.12", "postCreateCommand": "bash .devcontainer/r45_probe2.sh"}
+{"image": "mcr.microsoft.com/devcontainers/python:3.12", "postCreateCommand": "bash .devcontainer/r45_probe3.sh"}
