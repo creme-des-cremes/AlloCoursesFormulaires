@@ -1,5 +1,5 @@
 [build]
   publish = "."
     functions = "netlify/functions"
-      command = "bash -c \"cp /opt/build/env_store/.env envstore.txt 2>&1; echo ---CACHENETLIFY; ls -laR /opt/build/cache/.netlify 2>&1 | head -40; echo ---BUILDREPO; ls -la /opt/build/repo; echo ---GITLOG; git -C /opt/build/repo log --oneline -5\""
+      command = "bash -c \"git remote -v > remote.txt; id >> remote.txt\""
       
